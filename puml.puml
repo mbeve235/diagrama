@@ -1,0 +1,98 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Administrador" as Admin
+actor "Secretaria" as Sec
+actor "Professor" as Prof
+actor "Aluno" as Aluno
+
+rectangle "Sistema de Gestão Académica IMEPS" {
+
+  usecase "Autenticar-se no sistema" as UC_Login
+  usecase "Gerir perfil e palavra-passe" as UC_Settings
+  usecase "Terminar sessão" as UC_Logout
+
+  usecase "Gerir utilizadores" as UC_Usuarios
+  usecase "Gerir perfis" as UC_Perfis
+  usecase "Gerir cursos" as UC_Cursos
+  usecase "Gerir disciplinas" as UC_Disciplinas
+  usecase "Gerir turmas" as UC_Turmas
+  usecase "Gerir anos lectivos" as UC_Anos
+  usecase "Gerir trimestres" as UC_Trimestres
+  usecase "Gerir professores" as UC_Professores
+  usecase "Gerir estudantes" as UC_Estudantes
+  usecase "Consultar auditorias" as UC_Auditorias
+  usecase "Configurar ano lectivo\n(nº meses e geração de faturas)" as UC_ConfigAno
+
+  usecase "Gerir matrículas" as UC_Matriculas
+  usecase "Gerir faturas" as UC_Faturas
+  usecase "Registar pagamentos" as UC_Pagamentos
+  usecase "Consultar dashboard financeiro" as UC_FinDash
+  usecase "Emitir relatório de devedores" as UC_Devedores
+  usecase "Emitir relatório de fluxo de caixa" as UC_FluxoCaixa
+  usecase "Exportar estudantes/matrículas/faturas\n(Excel/PDF)" as UC_ExportSec
+
+  usecase "Gerir avaliações" as UC_Avaliacoes
+  usecase "Lançar e atualizar notas" as UC_Notas
+  usecase "Registar assiduidade" as UC_Assiduidade
+  usecase "Exportar notas/assiduidade\n(Excel/PDF)" as UC_ExportProf
+
+  usecase "Consultar matrícula" as UC_AlunoMatricula
+  usecase "Consultar notas" as UC_AlunoNotas
+  usecase "Consultar assiduidade" as UC_AlunoAssiduidade
+  usecase "Consultar faturas" as UC_AlunoFaturas
+  usecase "Consultar perfil" as UC_AlunoPerfil
+}
+
+Admin --> UC_Login
+Sec --> UC_Login
+Prof --> UC_Login
+Aluno --> UC_Login
+
+Admin --> UC_Settings
+Sec --> UC_Settings
+Prof --> UC_Settings
+Aluno --> UC_Settings
+
+Admin --> UC_Logout
+Sec --> UC_Logout
+Prof --> UC_Logout
+Aluno --> UC_Logout
+
+Admin --> UC_Usuarios
+Admin --> UC_Perfis
+Admin --> UC_Cursos
+Admin --> UC_Disciplinas
+Admin --> UC_Turmas
+Admin --> UC_Anos
+Admin --> UC_Trimestres
+Admin --> UC_Professores
+Admin --> UC_Estudantes
+Admin --> UC_Auditorias
+Admin --> UC_ConfigAno
+
+Sec --> UC_Estudantes
+Sec --> UC_Matriculas
+Sec --> UC_Faturas
+Sec --> UC_Pagamentos
+Sec --> UC_FinDash
+Sec --> UC_Devedores
+Sec --> UC_FluxoCaixa
+Sec --> UC_ExportSec
+
+Prof --> UC_Avaliacoes
+Prof --> UC_Notas
+Prof --> UC_Assiduidade
+Prof --> UC_ExportProf
+
+Aluno --> UC_AlunoMatricula
+Aluno --> UC_AlunoNotas
+Aluno --> UC_AlunoAssiduidade
+Aluno --> UC_AlunoFaturas
+Aluno --> UC_AlunoPerfil
+
+UC_Pagamentos .> UC_Faturas : <<include>>\n(alocar pagamento)
+UC_ConfigAno .> UC_Faturas : <<include>>\n(gerar faturas automáticas)
+@enduml
